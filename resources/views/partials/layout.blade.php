@@ -8,8 +8,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <a href="/">home</a>
-    <a href="/buttons">buttons</a>
-    @yield('content')
+    @include('partials.nav')
+    <div class="container mx-auto mt-2">
+        @yield('content')
+    </div>
 </body>
 </html>
