@@ -1,5 +1,15 @@
 @extends('partials.layout')
 @section('content')
-    <button type="button" class="rounded-md border border-[#0d6efd] bg-[#0d6efd] px-3 py-1.5 text-base leading-6 text-white hover:border-[#0b5ed7] hover:bg-[#0b5ed7] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#3184fd]/50 active:border-[#0a58ca] active:bg-[#0a58ca] disabled:pointer-events-none disabled:opacity-65">Home</button>
-    <button type="button" disabled class="rounded-md border border-[#0d6efd] bg-[#0d6efd] px-3 py-1.5 text-base leading-6 text-white disabled:pointer-events-none disabled:opacity-65">Disabled</button>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        @forelse ($posts as $post)
+            <article class="card bg-base-100 shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title">{{ $post->title }}</h2>
+                    <p>{{ \Illuminate\Support\Str::limit($post->body ?? '', 150) }}</p>
+                </div>
+            </article>
+        @empty
+            <p class="col-span-full text-center">No posts yet.</p>
+        @endforelse
+    </div>
 @endsection
