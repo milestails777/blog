@@ -6,6 +6,9 @@
                 <div class="card-body">
                     <h2 class="card-title">{{ $post->title }}</h2>
                     <p>{{ \Illuminate\Support\Str::limit($post->body ?? '', 150) }}</p>
+                    <div class="card-actions justify-end">
+                        <a href="{{ route('post', $post) }}" class="btn btn-primary">Read More</a>
+                    </div>
                 </div>
             </article>
         @empty
