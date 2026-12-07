@@ -1,13 +1,14 @@
 @extends('partials.layout')
+
 @section('content')
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-                <div class="card-body">
-                    <h2 class="card-title">{{ $post->title }}</h2>
-                    <p>{{ \Illuminate\Support\Str::limit($post->body ?? '', 150) }}</p>
-                    <div class="card-actions justify-end">
+    <section class="mx-auto max-w-3xl">
+        <a href="{{ url('/') }}" class="btn btn-ghost mb-4">Back to posts</a>
 
-                    </div>
-                </div>
-
-
+        <article class="card bg-base-300 shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title">{{ $post->title }}</h1>
+                <p class="whitespace-pre-line">{{ $post->body ?? '' }}</p>
+            </div>
+        </article>
+    </section>
 @endsection
