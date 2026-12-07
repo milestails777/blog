@@ -10,7 +10,7 @@ class PublicController extends Controller
     public function index(): View
     {
         return view('welcome', [
-            'posts' => Post::latest()->get(),
+            'posts' => Post::latest()->paginate(12),
         ]);
     }
 

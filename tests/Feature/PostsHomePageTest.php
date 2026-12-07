@@ -27,3 +27,16 @@ test('home page shows newest posts with truncated body excerpts', function () {
         ->assertSee(Str::limit($latestBody, 150))
         ->assertDontSee($latestBody);
 });
+
+test('home page paginates posts into 12 per page', function () {
+    Post::factory(13)->create();
+
+    $this->get('/')
+        ->assertOk()
+        ->assertViewHas('posts', fn ($posts) => $posts->count() === 12)
+        ->assertSee('page=2', false);
+
+    $this->get('/?page=2')
+        ->assertOk()
+        ->assertViewHas('posts', fn ($posts) => $posts->count() === 1);
+});

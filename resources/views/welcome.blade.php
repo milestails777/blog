@@ -12,4 +12,7 @@
             <p class="col-span-full text-center">No posts yet.</p>
         @endforelse
     </div>
+    <div class="my-6">
+        {{ $posts->links() }}
+    </div>
 @endsection
